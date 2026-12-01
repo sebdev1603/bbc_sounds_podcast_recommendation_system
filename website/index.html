@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BBC Sounds | Discover something new</title>
+  <link rel="icon" type="image/png" href="/media/logo.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Login View -->
+  <section id="login-view" class="login-view" aria-label="Sign in">
+    <div class="login-container">
+      <header class="login-header">
+        <div class="bbc-logo bbc-logo--large" aria-label="BBC Sounds">
+          <span class="bbc-tile">B</span>
+          <span class="bbc-tile">B</span>
+          <span class="bbc-tile">C</span>
+          <span class="bbc-sounds-word">SOUNDS</span>
+        </div>
+        <span class="login-tagline">PODCASTS · RADIO · MUSIC</span>
+      </header>
+
+      <div class="login-split">
+        <div class="login-left">
+          <h1 class="login-hero-title">YOUR NEXT LISTEN<br />IS WAITING</h1>
+          <p class="login-hero-sub">
+            Find programmes that fit your mood.<br />
+            Discover new voices, stories and ideas.
+          </p>
+
+          <form id="login-form" class="login-card" autocomplete="off" novalidate>
+            <h2 class="login-card-title">Welcome back</h2>
+            <p class="login-card-prompt">Enter your listener ID and password to continue.</p>
+
+            <label class="field-caption" for="login-id-input">LISTENER ID</label>
+            <div class="input-shell">
+              <input
+                id="login-id-input"
+                type="text"
+                inputmode="numeric"
+                placeholder="e.g. 1001"
+                autocomplete="username"
+              />
+            </div>
+
+            <label class="field-caption" for="login-pw-input">PASSWORD</label>
+            <div class="input-shell">
+              <input
+                id="login-pw-input"
+                type="password"
+                placeholder="••••••••"
+                autocomplete="current-password"
+              />
+            </div>
+
+            <div id="login-status" class="login-status" role="status" aria-live="polite"></div>
+
+            <div class="login-actions">
+              <button id="login-submit-btn" type="submit" class="pill-btn pill-btn--primary">
+                Continue &nbsp;→
+              </button>
+              <button id="open-register-btn" type="button" class="pill-btn pill-btn--compact">
+                Create account
+              </button>
+              <button id="open-reset-pw-btn" type="button" class="pill-btn pill-btn--compact">
+                Reset password
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="login-right" aria-hidden="true">
+          <canvas id="vinyl-canvas" class="vinyl-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Application Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div id="shell-bbc-logo" class="bbc-logo" role="button" tabindex="0" title="BBC Sounds">
+          <span class="bbc-tile" data-bbc-letter="B1">B</span>
+          <span class="bbc-tile" data-bbc-letter="B2">B</span>
+          <span class="bbc-tile" data-bbc-letter="C">C</span>
+          <span class="bbc-sounds-word">SOUNDS</span>
+        </div>
+
+        <nav id="main-nav" class="nav-row" aria-label="Primary navigation"></nav>
+      </div>
+
+      <div class="topbar-right">
+        <div class="search-shell">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="global-search-input"
+            type="search"
+            placeholder="Search programmes..."
+            aria-label="Search programmes"
+          />
+          <button id="clear-search-btn" type="button" class="search-clear hidden" aria-label="Clear search">×</button>
+        </div>
+        <button id="sign-out-btn" type="button" class="pill-btn pill-btn--compact">Sign out</button>
+      </div>
+    </header>
+
+    <div id="viewport-area" class="viewport-area">
+      <main id="main-scroll" class="main-scroll" tabindex="-1">
+        <div id="page-stage" class="page-stage"></div>
+      </main>
+
+      <!-- Floating Bottom Mini-Bar -->
+      <aside id="mini-bar" class="mini-bar hidden" aria-label="Last played programme">
+        <div id="mini-bar-click-zone" class="mini-bar-left" role="button" tabindex="0">
+          <div id="mini-bar-cover" class="mini-bar-cover"></div>
+          <div class="mini-bar-meta">
+            <div id="mini-bar-title" class="mini-bar-title"></div>
+            <div id="mini-bar-subtitle" class="mini-bar-subtitle"></div>
+          </div>
+        </div>
+        <div class="mini-bar-right">
+          <span id="mini-bar-notice" class="sim-notice"></span>
+          <button id="mini-bar-play-btn" type="button" class="pill-btn pill-btn--primary pill-btn--compact">
+            ▶ &nbsp;Play
+          </button>
+          <button id="mini-bar-dismiss-btn" type="button" class="pill-btn pill-btn--compact">
+            Dismiss
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Transition & Hero Overlays -->
+  <canvas id="vinyl-fx-canvas" class="vinyl-fx-canvas hidden" aria-hidden="true"></canvas>
+  <div id="login-curtain" class="login-curtain hidden" aria-hidden="true"></div>
+  <div id="genre-curtain" class="genre-curtain hidden" aria-hidden="true"></div>
+  <div id="hero-layer" class="hero-layer" aria-hidden="true"></div>
+
+  <!-- Modal Container -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-card" class="modal-card"></div>
+  </div>
+
+  <script src="/i18n.js"></script>
+  <script src="/games.js"></script>
+  <script src="/animations.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
